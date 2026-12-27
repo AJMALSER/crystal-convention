@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Crystal Convention Centre — 3D view</title>
+<meta name="description" content="An interactive 3D model of Crystal Convention Centre, Nagaroor, Attingal.">
+<meta name="theme-color" content="#0d0d0c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="three.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body class="scene-body">
+<canvas id="scene"></canvas>
+
+<header class="scene-bar">
+  <a class="scene-back" href="index.html">
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M14 8H3M7 4 3 8l4 4"/></svg>
+    Back to the site
+  </a>
+  <div class="scene-name">Crystal Convention Centre <span>· 3D</span></div>
+  <div class="scene-modes">
+    <button class="mode is-on" data-mode="day">Model</button>
+    <button class="mode" data-mode="dusk">Evening</button>
+  </div>
+</header>
+
+<div class="scene-copy">
+  <div class="label">Interactive model</div>
+  <h1>Walk the<br>building.</h1>
+  <p>Drag to turn it. Scroll or pinch to move in. The massing, the glass frontage, the entrance canopy and the lit hall inside.</p>
+</div>
+
+<div class="scene-hint" id="hint">
+  <span>Drag</span> to turn <i></i> <span>Scroll</span> to move in
+</div>
+
+<div class="scene-fallback" id="fallback" hidden>
+  <p>This device could not open the 3D view. <a href="index.html#gallery">See the gallery instead</a>.</p>
+</div>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module" src="three-scene.js"></script>
+</body>
+</html>

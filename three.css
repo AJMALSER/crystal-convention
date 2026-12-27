@@ -1,0 +1,30 @@
+.scene-body{background:#0d0d0c;color:var(--bone);overflow:hidden;height:100svh;margin:0}
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.scene-bar{
+  position:fixed;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;justify-content:space-between;
+  gap:16px;padding:16px clamp(16px,3vw,40px);border-bottom:1px solid rgba(243,239,231,.14);
+  background:linear-gradient(180deg,rgba(13,13,12,.72),rgba(13,13,12,0));backdrop-filter:blur(6px);
+}
+.scene-back{display:inline-flex;align-items:center;gap:9px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(243,239,231,.78)}
+.scene-back:hover{color:var(--gold-2)}
+.scene-name{font-family:var(--display);font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:rgba(243,239,231,.9);text-align:center}
+.scene-name span{color:var(--gold-2)}
+.scene-modes{display:flex;border:1px solid rgba(243,239,231,.2);border-radius:999px;overflow:hidden}
+.mode{font-size:10px;letter-spacing:.18em;text-transform:uppercase;padding:9px 15px;color:rgba(243,239,231,.6);transition:background .35s,color .35s}
+.mode.is-on{background:var(--bone);color:var(--ink)}
+.scene-copy{position:fixed;left:clamp(16px,3vw,40px);bottom:clamp(20px,5vh,54px);z-index:4;max-width:min(420px,62vw);pointer-events:none}
+.scene-copy h1{font-size:clamp(30px,5vw,62px);text-transform:uppercase;margin:12px 0 14px;letter-spacing:-.03em}
+.scene-copy p{font-size:clamp(12px,1vw,14px);color:rgba(243,239,231,.6);line-height:1.6;max-width:38ch}
+.scene-hint{position:fixed;right:clamp(16px,3vw,40px);bottom:clamp(20px,5vh,54px);z-index:4;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(243,239,231,.45);display:flex;align-items:center;gap:9px}
+.scene-hint span{color:rgba(243,239,231,.8)}
+.scene-hint i{width:3px;height:3px;border-radius:50%;background:var(--gold-2);display:block}
+.scene-fallback{position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:24px;background:#0d0d0c;z-index:9;font-size:14px;color:rgba(243,239,231,.8)}
+.scene-fallback a{color:var(--gold-2);border-bottom:1px solid var(--gold-2)}
+@media (max-width:720px){
+  .scene-copy{bottom:16px;max-width:72vw}
+  .scene-copy h1{font-size:clamp(26px,8vw,40px)}
+  .scene-copy p{display:none}
+  .scene-hint{display:none}
+  .scene-name{display:none}
+}
+.scene-fallback[hidden]{display:none}
