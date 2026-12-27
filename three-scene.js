@@ -261,8 +261,8 @@ function frameCamera() {
   const w = window.innerWidth, h = window.innerHeight;
   const portrait = h > w;
   lastPortrait = portrait;
-  const d = portrait ? 150 : 108;
-  const y = portrait ? 46 : 30;
+  const d = portrait ? 215 : 112;
+  const y = portrait ? 62 : 31;
   const dir = new THREE.Vector3(0.62, 0.42, 0.78).normalize();
   camera.position.copy(dir.multiplyScalar(d));
   camera.position.y = y;
@@ -272,7 +272,7 @@ function frameCamera() {
 function resize() {
   const w = window.innerWidth, h = window.innerHeight;
   camera.aspect = w / h;
-  camera.fov = w < 720 ? 48 : 34;
+  camera.fov = w < 720 ? 50 : 34;
   camera.updateProjectionMatrix();
   renderer.setSize(w, h);
   const portrait = h > w;
