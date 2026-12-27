@@ -256,12 +256,27 @@ function applyState() {
 applyState();
 
 /* ---------- resize / loop ---------- */
+let lastPortrait = null;
+function frameCamera() {
+  const w = window.innerWidth, h = window.innerHeight;
+  const portrait = h > w;
+  lastPortrait = portrait;
+  const d = portrait ? 150 : 108;
+  const y = portrait ? 46 : 30;
+  const dir = new THREE.Vector3(0.62, 0.42, 0.78).normalize();
+  camera.position.copy(dir.multiplyScalar(d));
+  camera.position.y = y;
+  controls.target.set(0, portrait ? 9 : 8, 0);
+  controls.update();
+}
 function resize() {
   const w = window.innerWidth, h = window.innerHeight;
   camera.aspect = w / h;
-  camera.fov = w < 720 ? 46 : 34;
+  camera.fov = w < 720 ? 48 : 34;
   camera.updateProjectionMatrix();
   renderer.setSize(w, h);
+  const portrait = h > w;
+  if (lastPortrait === null || portrait !== lastPortrait) frameCamera();
 }
 window.addEventListener('resize', resize);
 resize();
